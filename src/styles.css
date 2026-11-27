@@ -878,7 +878,7 @@ footer[id] {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 54%;
+  object-position: center 30%;
 }
 
 .explore-section__fade {
@@ -887,10 +887,10 @@ footer[id] {
   background: linear-gradient(
     180deg,
     #ffffff 0%,
-    rgba(255, 255, 255, 0.94) 12%,
-    rgba(255, 255, 255, 0.56) 24%,
-    rgba(255, 255, 255, 0) 40%,
-    rgba(16, 20, 18, 0.18) 100%
+    rgba(255, 255, 255, 0.94) 10%,
+    rgba(255, 255, 255, 0.52) 19%,
+    rgba(255, 255, 255, 0) 29%,
+    rgba(16, 20, 18, 0.14) 100%
   );
 }
 
