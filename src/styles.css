@@ -936,7 +936,7 @@ footer[id] {
 }
 
 .glass-card:hover {
-  transform: translateY(-4px);
+  translate: 0 -5px;
   background: rgba(244, 241, 234, 0.84);
   box-shadow: 0 28px 54px rgba(0, 0, 0, 0.3);
 }
@@ -1942,9 +1942,180 @@ footer[id] {
   }
 }
 
+/* Editorial Motion & Animations */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroZoom {
+  from {
+    opacity: 0.75;
+    transform: scale(1.045);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes panelFade {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heartPop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.24);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.site-header {
+  transition: box-shadow 0.28s var(--ease), background-color 0.28s var(--ease);
+}
+
+.site-header.is-scrolled {
+  box-shadow: 0 8px 28px rgba(20, 20, 20, 0.06);
+}
+
+.hero__copy .eyebrow {
+  animation: heroRise 0.65s var(--ease) both;
+}
+
+.hero__title {
+  animation: heroRise 0.75s var(--ease) 0.08s both;
+}
+
+.hero__copy .pill-btn {
+  animation: heroRise 0.75s var(--ease) 0.16s both;
+}
+
+.hero__featured {
+  animation: heroRise 0.8s var(--ease) 0.24s both;
+}
+
+.hero__img {
+  animation: heroZoom 1.05s var(--ease) both;
+}
+
+.guided-section__img,
+.bento-photo img,
+.reviews-section__img {
+  transition: transform 0.65s var(--ease);
+}
+
+.guided-section__media:hover .guided-section__img,
+.bento-photo:hover img,
+.reviews-section__media:hover .reviews-section__img {
+  transform: scale(1.03);
+}
+
+.step-visual {
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.step-card:hover .step-visual {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 34px rgba(20, 20, 20, 0.08);
+}
+
+.accordion__panel:not([hidden]) {
+  animation: panelFade 0.26s var(--ease) both;
+}
+
+.haven-modal[open] {
+  animation: modalIn 0.26s var(--ease) both;
+}
+
+.heart-btn.is-popping {
+  animation: heartPop 0.32s var(--ease);
+}
+
+.bento-olive__title,
+.bento-olive__desc {
+  transition: opacity 0.22s ease;
+}
+
+/* Scroll Reveal (progressive enhancement when JS enables .has-motion) */
+.has-motion .reveal {
+  opacity: 0;
+  translate: 0 26px;
+  transition: opacity 0.72s var(--ease), translate 0.72s var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.has-motion .reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (min-width: 901px) {
+  .glass-card.is-visible {
+    animation: floatSlow 6.8s ease-in-out infinite;
+  }
+
+  .glass-card--2.is-visible {
+    animation-delay: -2.2s;
+  }
+
+  .glass-card--3.is-visible {
+    animation-delay: -4.4s;
+  }
+
+  .glass-card:hover,
+  .glass-card:focus-within {
+    animation-play-state: paused;
+    translate: 0 -5px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .has-motion .reveal {
+    opacity: 1 !important;
+    translate: none !important;
   }
 
   *,
@@ -1952,5 +2123,6 @@ footer[id] {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

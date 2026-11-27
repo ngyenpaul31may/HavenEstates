@@ -555,6 +555,9 @@
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       toggleSave(btn.dataset.saveId);
+      btn.classList.remove('is-popping');
+      void btn.offsetWidth;
+      btn.classList.add('is-popping');
     });
   });
 
@@ -619,6 +622,56 @@
     }
     newsletterForm.reset();
   });
+
+  // --- Scroll Reveal & Header Scroll State ---
+  const siteHeader = document.querySelector('.site-header');
+  const syncHeaderScroll = () => {
+    siteHeader?.classList.toggle('is-scrolled', window.scrollY > 12);
+  };
+  syncHeaderScroll();
+  window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealGroups = [
+    ['.ticker-strip__inner'],
+    ['.guided-section__media', '.guided-section__top', '.guided-section__bottom'],
+    ['.manifesto-stack', '.manifesto-footnote', '.bento-photo', '.bento-olive', '.bento-sage'],
+    ['.explore-section__header', '.glass-card--1', '.glass-card--2', '.glass-card--3'],
+    ['.how-section__aside', '.how-section__title', '.step-card', '.how-section__summary'],
+    ['.reviews-section__left', '.reviews-section__media'],
+    ['.footer-grid', '.giant-wordmark'],
+  ];
+
+  const revealTargets = [];
+  revealGroups.forEach((selectors) => {
+    let stagger = 0;
+    selectors.forEach((sel) => {
+      document.querySelectorAll(sel).forEach((el) => {
+        el.classList.add('reveal');
+        if (stagger > 0) el.style.setProperty('--reveal-delay', `${Math.min(stagger * 95, 285)}ms`);
+        stagger += 1;
+        revealTargets.push(el);
+      });
+    });
+  });
+
+  if (!reducedMotion && 'IntersectionObserver' in window && revealTargets.length) {
+    document.documentElement.classList.add('has-motion');
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    revealTargets.forEach((el) => io.observe(el));
+  } else {
+    revealTargets.forEach((el) => el.classList.add('is-visible'));
+  }
 
   // Initialize saved badges & heart buttons
   syncSavedUI();
